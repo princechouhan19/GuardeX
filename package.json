@@ -1,0 +1,13 @@
+{
+  "name": "guardex",
+  "version": "1.0.0",
+  "description": "GuardeX — Hybrid Fraud Detection System",
+  "scripts": {
+    "backend":  "cd backend && npm install && npm run dev",
+    "frontend": "cd frontend && npm install && npm run dev",
+    "ml":       "cd ml-model && python ml_server.py",
+    "train":    "cd ml-model && python train_model.py",
+    "install:all": "cd backend && npm install && cd ../frontend && npm install"
+  },
+  "private": true
+}

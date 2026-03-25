@@ -1,0 +1,12 @@
+{
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@/components/*": ["components/*"],
+      "@/features/*":   ["features/*"],
+      "@/services/*":   ["services/*"],
+      "@/hooks/*":      ["hooks/*"],
+      "@/styles/*":     ["styles/*"]
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "name": "guardex-frontend",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start"
+  },
+  "dependencies": {
+    "next": "14.0.4",
+    "react": "^18",
+    "react-dom": "^18",
+    "axios": "^1.6.0",
+    "recharts": "^2.10.3",
+    "sass": "^1.69.5",
+    "framer-motion": "^10.16.16",
+    "lucide-react": "^0.303.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "@types/react": "^18",
+    "typescript": "^5"
+  }
+}

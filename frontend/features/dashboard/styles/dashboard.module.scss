@@ -1,0 +1,91 @@
+// features/dashboard/styles/dashboard.module.scss
+@import '../../../styles/variables';
+
+.page { animation: fadeIn 0.3s ease; }
+
+@keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+.loading {
+  color: $text-secondary;
+  font-family: $font-mono;
+  font-size: 14px;
+  padding: 60px;
+  text-align: center;
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 32px;
+}
+
+.eyebrow {
+  font-family: $font-mono;
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  color: $accent-blue;
+  margin-bottom: 6px;
+}
+
+.title {
+  font-family: $font-display;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: $text-primary;
+}
+
+.liveTag {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: rgba(0,230,118,0.08);
+  border: 1px solid rgba(0,230,118,0.2);
+  border-radius: 20px;
+  padding: 5px 14px;
+  font-family: $font-mono;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: $accent-green;
+}
+
+.liveDot {
+  width: 6px; height: 6px;
+  background: $accent-green;
+  border-radius: 50%;
+  box-shadow: $shadow-glow-green;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.chartsRow {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 16px;
+}
+
+.chartCard, .sidePanel {
+  background: $bg-card;
+  border: 1px solid $border;
+  border-radius: $radius-lg;
+  padding: 24px;
+}
+
+.cardTitle {
+  font-family: $font-display;
+  font-size: 14px;
+  font-weight: 600;
+  color: $text-secondary;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}

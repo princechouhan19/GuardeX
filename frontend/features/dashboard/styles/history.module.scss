@@ -1,0 +1,84 @@
+// features/dashboard/styles/history.module.scss
+@import '../../../styles/variables';
+
+.page { animation:fadeIn .3s ease; }
+@keyframes fadeIn { from{opacity:0;transform:translateY(8px)}to{opacity:1} }
+
+.header { display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:24px; }
+.eyebrow { font-family:$font-mono; font-size:11px; letter-spacing:.15em; color:$accent-blue; margin-bottom:6px; }
+.title { font-family:$font-display; font-size:28px; font-weight:700; letter-spacing:-.02em; }
+.headerActions { display:flex; gap:10px; align-items:center; }
+
+.filterSelect {
+  background: $bg-card;
+  border: 1px solid $border;
+  color: $text-primary;
+  border-radius: $radius-md;
+  padding: 8px 14px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.deleteBtn {
+  padding: 8px 16px;
+  background: rgba(255,45,85,0.1);
+  border: 1px solid rgba(255,45,85,0.25);
+  color: $accent-red;
+  border-radius: $radius-md;
+  font-size: 13px;
+  transition: $transition;
+  &:hover { background: rgba(255,45,85,0.2); }
+}
+
+.loading, .empty {
+  text-align:center; color:$text-muted;
+  font-family:$font-mono; font-size:13px;
+  padding: 60px;
+}
+
+.table {
+  background: $bg-card;
+  border: 1px solid $border;
+  border-radius: $radius-lg;
+  overflow: hidden;
+}
+
+.tableHead {
+  display: grid;
+  grid-template-columns: 3fr 1fr 1fr 1fr 1fr;
+  padding: 12px 20px;
+  border-bottom: 1px solid $border;
+  font-family: $font-mono;
+  font-size: 11px;
+  letter-spacing: .1em;
+  color: $text-muted;
+  text-transform: uppercase;
+}
+
+.tableRow {
+  display: grid;
+  grid-template-columns: 3fr 1fr 1fr 1fr 1fr;
+  padding: 14px 20px;
+  border-bottom: 1px solid rgba(255,255,255,0.03);
+  align-items: center;
+  font-size: 13px;
+  transition: background $transition;
+  &:hover { background: $bg-surface; }
+  &:last-child { border-bottom: none; }
+}
+
+.msgCell { color:$text-secondary; font-family:$font-mono; font-size:12px; }
+.badge { padding:3px 10px; border-radius:20px; font-size:11px; font-weight:600; font-family:$font-mono; }
+.conf { font-family:$font-mono; font-size:13px; font-weight:700; }
+.source { color:$text-muted; font-size:12px; }
+.date { color:$text-muted; font-size:12px; font-family:$font-mono; }
+
+.pagination { display:flex; gap:6px; justify-content:center; margin-top:16px; }
+.pageBtn {
+  width:32px; height:32px; border-radius:$radius-sm;
+  background:$bg-card; border:1px solid $border;
+  color:$text-secondary; font-size:13px;
+  transition:$transition;
+  &:hover { color:$text-primary; }
+}
+.activePage { background:$accent-blue; color:#000; border-color:$accent-blue; font-weight:700; }

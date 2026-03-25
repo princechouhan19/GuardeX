@@ -1,0 +1,36 @@
+// styles/_variables.scss
+// GuardeX — Dark cybersecurity palette
+
+$bg-void:       #05060a;
+$bg-deep:       #0a0d15;
+$bg-surface:    #0f1320;
+$bg-card:       #131825;
+$bg-raised:     #181e2e;
+
+$accent-red:    #ff2d55;
+$accent-amber:  #ffb830;
+$accent-green:  #00e676;
+$accent-blue:   #00b4ff;
+$accent-purple: #7c3aed;
+
+$text-primary:  #f0f2f8;
+$text-secondary:#8892a4;
+$text-muted:    #4a5568;
+
+$border:        rgba(255,255,255,0.06);
+$border-glow:   rgba(0,180,255,0.25);
+
+$font-display:  'Space Grotesk', 'Courier New', monospace;
+$font-body:     'DM Sans', system-ui, sans-serif;
+$font-mono:     'JetBrains Mono', 'Fira Code', monospace;
+
+$radius-sm:     6px;
+$radius-md:     10px;
+$radius-lg:     16px;
+
+$shadow-card:   0 4px 24px rgba(0,0,0,0.4);
+$shadow-glow-red:   0 0 20px rgba(255,45,85,0.25);
+$shadow-glow-green: 0 0 20px rgba(0,230,118,0.2);
+$shadow-glow-blue:  0 0 20px rgba(0,180,255,0.2);
+
+$transition: 0.2s cubic-bezier(0.4,0,0.2,1);

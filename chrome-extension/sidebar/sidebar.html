@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <title>GuardeX</title>
+  <link rel="stylesheet" href="sidebar.css"/>
+</head>
+<body>
+
+<!-- Header -->
+<header class="hdr">
+  <div class="hdr-brand">
+    <svg class="shield-ico" viewBox="0 0 24 24" fill="none">
+      <path d="M12 2L3 7v5c0 5.25 3.75 10.15 9 11.35C17.25 22.15 21 17.25 21 12V7L12 2Z" fill="#00b4ff" opacity=".9"/>
+      <path d="M9 12l2 2 4-4" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <span class="hdr-title">Guard<em>eX</em></span>
+    <span class="version-chip">v2</span>
+  </div>
+  <div class="conn-pill" id="connPill">
+    <span class="conn-dot" id="connDot"></span>
+    <span id="connLabel">…</span>
+  </div>
+</header>
+
+<!-- Offline bar -->
+<div class="offline-bar" id="offlineBar">
+  <span>⚠ Backend offline — run <code>START_WINDOWS.bat</code></span>
+  <button id="retryBtn">Retry</button>
+</div>
+
+<!-- Current page context bar -->
+<div class="page-ctx" id="pageCtx">
+  <span class="page-ico">🌐</span>
+  <span class="page-domain" id="pageDomain">Loading…</span>
+  <button class="ctx-scan-btn" id="ctxScanBtn" title="Quick scan current page">⌖</button>
+</div>
+
+<!-- Live feed -->
+<div class="feed-hdr">
+  <span class="sec-label">LIVE THREAT FEED</span>
+  <div class="feed-ctrl">
+    <div class="pulse-dot" id="pulseDot"></div>
+    <span class="scan-status" id="scanStatus">Watching…</span>
+    <button class="ghost-btn" id="clearFeedBtn">Clear</button>
+  </div>
+</div>
+<div class="feed" id="feed">
+  <div class="feed-empty" id="feedEmpty">
+    <svg viewBox="0 0 24 24" fill="none" width="28" height="28">
+      <path d="M12 2L3 7v5c0 5.25 3.75 10.15 9 11.35C17.25 22.15 21 17.25 21 12V7L12 2Z"
+            stroke="#1e2d45" stroke-width="1.5"/>
+    </svg>
+    <p>No threats detected.<br/>Watching for fraud…</p>
+  </div>
+</div>
+
+<!-- Tabs -->
+<nav class="tabs">
+  <button class="tab active" data-tab="scan">✉ Scan</button>
+  <button class="tab" data-tab="url">🔗 URL</button>
+  <button class="tab" data-tab="page">📄 Page</button>
+  <button class="tab" data-tab="deep">⬡ Deep</button>
+  <button class="tab" data-tab="cfg">⚙</button>
+</nav>
+
+<!-- ── SCAN TAB ─────────────────────────────────────────────────────── -->
+<div class="panel active" id="panel-scan">
+  <div class="pin">
+    <!-- Auto-fill strip -->
+    <div class="auto-strip" id="autoStripScan">
+      <span class="auto-label">AUTO</span>
+      <span class="auto-val" id="autoTextPreview">Extracting page text…</span>
+      <button class="use-btn" id="usePageTextBtn">Use</button>
+    </div>
+    <textarea id="msgInput" class="textarea" rows="4" maxlength="2000"
+      placeholder="Paste SMS, WhatsApp, email, OTP, or any suspicious message…"></textarea>
+    <div class="btn-row">
+      <button class="btn-p" id="scanBtn">Scan Message</button>
+      <button class="btn-g" id="clearScanBtn">✕</button>
+    </div>
+    <div id="scanResult"></div>
+  </div>
+</div>
+
+<!-- ── URL TAB ─────────────────────────────────────────────────────── -->
+<div class="panel" id="panel-url">
+  <div class="pin">
+    <div class="auto-strip" id="autoStripUrl">
+      <span class="auto-label">AUTO</span>
+      <span class="auto-val" id="autoUrlPreview">Getting current URL…</span>
+      <button class="use-btn" id="useCurrentUrlBtn">Use</button>
+    </div>
+    <div class="url-wrap">
+      <span class="url-ico">⛓</span>
+      <input id="urlInput" class="url-inp" type="text" placeholder="https://… or paste suspicious link"/>
+    </div>
+    <div class="qr-sec">
+      <div class="qr-label">⬡ QR Code — drop image or paste</div>
+      <label class="qr-drop" id="qrDrop">
+        <input type="file" id="qrFile" accept="image/*" style="display:none"/>
+        <svg viewBox="0 0 24 24" fill="none" width="20" height="20">
+          <rect x="3" y="3" width="7" height="7" rx="1" stroke="#3a4560" stroke-width="1.5"/>
+          <rect x="14" y="3" width="7" height="7" rx="1" stroke="#3a4560" stroke-width="1.5"/>
+          <rect x="3" y="14" width="7" height="7" rx="1" stroke="#3a4560" stroke-width="1.5"/>
+          <rect x="14" y="14" width="3" height="3" fill="#3a4560"/>
+          <rect x="18" y="14" width="3" height="3" fill="#3a4560"/>
+          <rect x="14" y="18" width="3" height="3" fill="#3a4560"/>
+        </svg>
+        <span id="qrTxt">Drop / paste QR image</span>
+      </label>
+    </div>
+    <button class="btn-p" id="urlBtn">Analyze URL</button>
+    <div id="urlResult"></div>
+  </div>
+</div>
+
+<!-- ── PAGE TAB ────────────────────────────────────────────────────── -->
+<div class="panel" id="panel-page">
+  <div class="pin">
+    <div class="page-summary" id="pageSummary">
+      <div class="ps-row"><span class="ps-k">Page</span><span class="ps-v" id="psSiteTitle">—</span></div>
+      <div class="ps-row"><span class="ps-k">Domain</span><span class="ps-v" id="psDomain">—</span></div>
+      <div class="ps-row"><span class="ps-k">Links</span><span class="ps-v" id="psLinks">—</span></div>
+      <div class="ps-row"><span class="ps-k">Forms</span><span class="ps-v" id="psForms">—</span></div>
+    </div>
+    <div class="chips">
+      <label class="chip on" id="chipText"><input type="checkbox" checked id="cbText"> Text</label>
+      <label class="chip on" id="chipLinks"><input type="checkbox" checked id="cbLinks"> Links</label>
+      <label class="chip on" id="chipForms"><input type="checkbox" checked id="cbForms"> Forms</label>
+      <label class="chip" id="chipEmails"><input type="checkbox" id="cbEmails"> Emails</label>
+      <label class="chip" id="chipPhones"><input type="checkbox" id="cbPhones"> Phones</label>
+    </div>
+    <button class="btn-p" id="pageBtn">Deep Scan This Page</button>
+    <div id="pageResult"></div>
+  </div>
+</div>
+
+<!-- ── DEEP SCAN TAB ───────────────────────────────────────────────── -->
+<div class="panel" id="panel-deep">
+  <div class="pin">
+    <div class="deep-info">
+      <strong>6-Layer Deep URL Analysis</strong>
+      <p>Heuristics → Backlink Trust (PageRank) → N-Map topology → URLhaus → OpenPhish → PhishTank → VirusTotal → LBP Graph → Mistral AI</p>
+    </div>
+    <div class="auto-strip" id="autoStripDeep">
+      <span class="auto-label">AUTO</span>
+      <span class="auto-val" id="autoDeepUrl">Getting current URL…</span>
+      <button class="use-btn" id="useDeepUrlBtn">Use</button>
+    </div>
+    <div class="url-wrap">
+      <span class="url-ico">⬡</span>
+      <input id="deepUrlInput" class="url-inp" type="text" placeholder="URL to deep-scan…"/>
+    </div>
+    <button class="btn-p" id="deepBtn">Run Full 6-Layer Analysis</button>
+    <div class="deep-note">⏱ May take 10–30s (nmap port scan)</div>
+    <div id="deepResult"></div>
+  </div>
+</div>
+
+<!-- ── CONFIG TAB ──────────────────────────────────────────────────── -->
+<div class="panel" id="panel-cfg">
+  <div class="pin cfg-pin">
+    <div class="cfg-block">
+      <div class="cfg-title">Backend API</div>
+      <div class="api-row">
+        <input id="apiInput" class="url-inp" type="text" placeholder="http://localhost:4000/api"/>
+        <button class="save-btn" id="saveApiBtn">Save</button>
+      </div>
+      <div class="conn-info" id="connInfo">Checking…</div>
+    </div>
+    <div class="cfg-block">
+      <div class="cfg-title">Auto Detection</div>
+      <label class="sw-row"><div><b>Auto-scan pages</b><br><small>Scan every page on load</small></div>
+        <input type="checkbox" class="sw" id="sw-autoScan"/></label>
+      <label class="sw-row"><div><b>Hover link check</b><br><small>Risk score on hover</small></div>
+        <input type="checkbox" class="sw" id="sw-hoverCheck"/></label>
+      <label class="sw-row"><div><b>QR detection</b><br><small>Decode QR codes</small></div>
+        <input type="checkbox" class="sw" id="sw-scanQR"/></label>
+      <label class="sw-row"><div><b>Badge alerts</b><br><small>! on icon when fraud found</small></div>
+        <input type="checkbox" class="sw" id="sw-showBadge"/></label>
+    </div>
+    <a class="dash-link" href="http://localhost:3000" target="_blank">Open Full Dashboard ↗</a>
+    <div class="ver-tag">GuardeX v2.0 · 6-Layer Security Engine</div>
+  </div>
+</div>
+
+<script src="sidebar.js"></script>
+</body>
+</html>

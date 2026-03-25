@@ -1,0 +1,122 @@
+// features/urlchecker/styles/urlchecker.module.scss
+@import '../../../styles/variables';
+
+.page { max-width: 780px; animation: fadeIn 0.3s ease; }
+@keyframes fadeIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; } }
+
+.header { margin-bottom: 28px; }
+.eyebrow { font-family:$font-mono; font-size:11px; letter-spacing:.15em; color:$accent-blue; margin-bottom:6px; }
+.title { font-family:$font-display; font-size:28px; font-weight:700; letter-spacing:-.02em; color:$text-primary; margin-bottom:8px; }
+.subtitle { font-size:14px; color:$text-secondary; }
+
+.inputCard {
+  background: $bg-card;
+  border: 1px solid $border;
+  border-radius: $radius-lg;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.inputRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: $bg-surface;
+  border: 1px solid $border;
+  border-radius: $radius-md;
+  padding: 4px 4px 4px 14px;
+  &:focus-within { border-color: rgba(0,180,255,0.4); }
+}
+
+.urlIcon { font-size: 18px; color: $text-muted; }
+
+.urlInput {
+  flex: 1;
+  background: none;
+  color: $text-primary;
+  font-family: $font-mono;
+  font-size: 13px;
+  border: none;
+  padding: 10px 0;
+  &::placeholder { color: $text-muted; }
+}
+
+.checkBtn {
+  padding: 10px 20px;
+  background: $accent-blue;
+  color: #000;
+  font-weight: 700;
+  font-size: 13px;
+  border-radius: $radius-sm;
+  transition: $transition;
+  white-space: nowrap;
+  &:hover:not(:disabled) { background: #19bbff; }
+  &:disabled { opacity: 0.4; cursor: not-allowed; }
+}
+
+.error { color:$accent-red; font-size:13px; margin-top:10px; }
+
+.samples { display:flex; gap:8px; flex-wrap:wrap; margin-top:14px; }
+.sampleChip {
+  padding: 4px 12px;
+  border-radius: 20px;
+  background: $bg-raised;
+  border: 1px solid $border;
+  font-size: 11px;
+  font-family: $font-mono;
+  color: $text-muted;
+  transition: $transition;
+  &:hover { color:$accent-blue; border-color:$accent-blue; }
+}
+
+.resultCard {
+  background: $bg-card;
+  border: 1px solid var(--c, $border);
+  border-radius: $radius-lg;
+  padding: 24px;
+  animation: slideIn 0.3s ease;
+}
+@keyframes slideIn { from{opacity:0;transform:translateY(10px)} to{opacity:1} }
+
+.resultHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  & > div { display:flex; align-items:center; gap:10px; }
+}
+
+.resultIcon { font-size:24px; color:var(--c); }
+.resultLabel { font-family:$font-display; font-size:24px; font-weight:700; color:var(--c); }
+.threatTag {
+  font-family:$font-mono; font-size:11px; padding:3px 10px;
+  border-radius:20px; border:1px solid var(--c);
+  color:var(--c); opacity:0.8;
+}
+
+.meter { width: 120px; }
+.meterSvg { width: 100%; overflow: visible; }
+
+.urlDisplay {
+  background: $bg-surface;
+  border-radius: $radius-sm;
+  padding: 10px 14px;
+  margin-bottom: 16px;
+  overflow-x: auto;
+}
+.urlMono { font-family:$font-mono; font-size:12px; color:$text-secondary; white-space:nowrap; }
+
+.reasons {
+  margin-bottom: 16px;
+  ul { list-style:none; display:flex; flex-direction:column; gap:7px; }
+  li { display:flex; gap:8px; font-size:13px; color:$text-secondary; span { color:var(--c); } }
+}
+.reasonsLabel { font-family:$font-mono; font-size:11px; color:$text-muted; letter-spacing:.08em; text-transform:uppercase; margin-bottom:10px; }
+
+.safeMsg {
+  font-size:13px; color:$accent-green;
+  padding:10px 14px;
+  background:rgba(0,230,118,0.06);
+  border:1px solid rgba(0,230,118,0.2);
+  border-radius:$radius-md;
+}

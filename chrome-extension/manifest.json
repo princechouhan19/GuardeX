@@ -1,0 +1,56 @@
+{
+  "manifest_version": 3,
+  "name": "GuardeX — Fraud Shield",
+  "version": "2.0.0",
+  "description": "Real-time fraud detection sidebar. Auto-detects phishing URLs, QR codes, scam messages, OTP fraud, and fake transactions. Powered by AI + ML.",
+  "minimum_chrome_version": "114",
+
+  "permissions": [
+    "sidePanel",
+    "activeTab",
+    "scripting",
+    "storage",
+    "contextMenus",
+    "notifications",
+    "tabs"
+  ],
+  "host_permissions": [
+    "http://localhost:4000/*",
+    "<all_urls>"
+  ],
+
+  "side_panel": {
+    "default_path": "sidebar/sidebar.html"
+  },
+
+  "action": {
+    "default_title": "Open GuardeX Shield",
+    "default_icon": {
+      "16":  "icons/icon16.png",
+      "32":  "icons/icon32.png",
+      "48":  "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+
+  "background": {
+    "service_worker": "background/background.js"
+  },
+
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js":  ["content/scanner.js"],
+      "css": ["content/scanner.css"],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+
+  "icons": {
+    "16":  "icons/icon16.png",
+    "32":  "icons/icon32.png",
+    "48":  "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

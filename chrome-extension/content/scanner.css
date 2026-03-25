@@ -1,0 +1,17 @@
+/* GuardeX scanner.css — injected into pages */
+
+/* Phishing link marker */
+a[data-gx-verdict="phishing"] {
+  outline: 2px solid #ff2d55 !important;
+  border-radius: 2px !important;
+}
+
+a[data-gx-verdict="suspicious"] {
+  outline: 1px solid #ffb830 !important;
+  border-radius: 2px !important;
+}
+
+@keyframes gxFade {
+  from { opacity: 0; transform: translateY(-4px); }
+  to   { opacity: 1; transform: none; }
+}
