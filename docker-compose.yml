@@ -1,0 +1,134 @@
+version: '3.8'
+
+# GuardeX Docker Compose Configuration
+# Run: docker-compose up -d
+
+services:
+  # MongoDB Database
+  mongo:
+    image: mongo:6
+    container_name: guardex-mongo
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+      - mongo_config:/data/configdb
+    environment:
+      - MONGO_INITDB_ROOT_USERNAME=root
+      - MONGO_INITDB_ROOT_PASSWORD=example
+      - MONGO_INITDB_DATABASE=guardex
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+    networks:
+      - guardex-network
+
+  # Backend API Server
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: guardex-backend
+    restart: unless-stopped
+    ports:
+      - "4000:4000"
+    environment:
+      - NODE_ENV=production
+      - PORT=4000
+      - MONGO_URI=mongodb://root:example@mongo:27017/guardex?authSource=admin
+      - MISTRAL_API_KEY=${MISTRAL_API_KEY:-}
+      - ML_API_URL=http://ml:5001
+      - VIRUSTOTAL_API_KEY=${VIRUSTOTAL_API_KEY:-}
+      - PHISHTANK_API_KEY=${PHISHTANK_API_KEY:-}
+      - FRONTEND_URL=http://frontend:3000
+      - ALLOWED_ORIGINS=http://localhost:3000,http://frontend:3000,chrome-extension://*
+      - LOG_LEVEL=info
+    depends_on:
+      mongo:
+        condition: service_healthy
+      ml:
+        condition: service_started
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:4000/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 15s
+    networks:
+      - guardex-network
+
+  # ML Model Server
+  ml:
+    build:
+      context: ./ml-model
+      dockerfile: Dockerfile
+    container_name: guardex-ml
+    restart: unless-stopped
+    ports:
+      - "5001:5001"
+    volumes:
+      - ./ml-model:/app
+    environment:
+      - FLASK_ENV=production
+      - PORT=5001
+    healthcheck:
+      test: ["CMD", "python", "-c", "import requests; requests.get('http://localhost:5001/health').raise_for_status()"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 20s
+    networks:
+      - guardex-network
+
+  # Frontend Web Application
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: guardex-frontend
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - NEXT_PUBLIC_API_URL=http://backend:4000/api
+    depends_on:
+      backend:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:3000"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+    networks:
+      - guardex-network
+
+  # Optional: Domain Intelligence Server
+  # Uncomment to enable deep URL scanning
+  # domain-intel:
+  #   build:
+  #     context: ./ml-model
+  #     dockerfile: Dockerfile.domain-intel
+  #   container_name: guardex-domain-intel
+  #   restart: unless-stopped
+  #   ports:
+  #     - "5002:5002"
+  #   environment:
+  #     - PORT=5002
+  #   networks:
+  #     - guardex-network
+
+volumes:
+  mongo_data:
+    driver: local
+  mongo_config:
+    driver: local
+
+networks:
+  guardex-network:
+    driver: bridge
