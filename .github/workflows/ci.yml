@@ -36,6 +36,7 @@ jobs:
         npm test
       env:
         NODE_ENV: test
+        PORT: 4000
         MONGO_URI: mongodb://localhost:27017/test
         ML_API_URL: http://localhost:5001
         MISTRAL_API_KEY: test-key

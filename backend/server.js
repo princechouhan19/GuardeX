@@ -12,7 +12,11 @@ const historyRoutes = require('./routes/historyRoutes');
 const statsRoutes   = require('./routes/statsRoutes');
 
 const app = express();
-connectDB();
+
+// Skip database connection in test environment
+if (process.env.NODE_ENV !== 'test') {
+  connectDB();
+}
 
 // ═══════════════════════════════════════════════════════════════════════════════
 //  CORS Configuration - Secure origin validation
